@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passive-subdomain-mcp"
+version = "0.1.0"
+description = "Key-free passive subdomain collection as a standalone MCP stdio server"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "passive-subdomain-mcp contributors"}]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "subdomain",
+    "subdomain-enumeration",
+    "subfinder",
+    "ksubdomain",
+    "recon",
+    "osint",
+    "bug-bounty",
+    "attack-surface",
+    "passive-dns",
+    "security",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = ["httpx>=0.24"]
+
+[project.scripts]
+passive-subdomain-mcp = "passive_subdomain_mcp.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
